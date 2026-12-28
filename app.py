@@ -1,6 +1,6 @@
 import streamlit as st
 
-from retail_lakehouse.agent.config import GEMINI_MODEL
+from retail_lakehouse.agent.config import GEMINI_MODEL, LLM_PROVIDER, OLLAMA_MODEL
 from retail_lakehouse.agent.graph import ask_agent
 
 st.set_page_config(
@@ -14,7 +14,9 @@ st.caption("Ask SQL questions on Gold tables or ETL questions on pipeline design
 
 with st.sidebar:
     st.header("Agent Info")
-    st.write(f"Model: `{GEMINI_MODEL}`")
+    active_model = OLLAMA_MODEL if LLM_PROVIDER == "ollama" else GEMINI_MODEL
+    st.write(f"Provider: `{LLM_PROVIDER}`")
+    st.write(f"Model: `{active_model}`")
     st.write("Router: keyword based")
     st.write("Agents: SQL Analyst, ETL Analyst")
 
