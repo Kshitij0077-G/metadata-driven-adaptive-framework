@@ -1,0 +1,23 @@
+User asks: Which store has highest sales?
+
+config.py      -> loads Gemini
+Gemini         -> understands question
+database.py    -> gives Gold schema
+Gemini         -> writes SELECT query
+database.py    -> checks query is safe
+DuckDB         -> returns result
+Gemini         -> gives final answer in simple words
+
+Option	Limit	Quality	Use
+gemini-helium	20/day	Best	Finished quickly
+gemini-4-hydrogen	20/day	Best	Same problem
+gemini-3.5-flash-lite	500/day	Good enough	Best immediate fix
+Groq free	100/day	Good	Backup option
+Ollama local	Unlimited	Medium, slower	Final local fallback
+
+So after completion, normal execution method will be:
+
+Open VS Code terminal
+-> Start Docker services
+-> Open Airflow UI and trigger DAG
+-> Open Streamlit UI and ask questions

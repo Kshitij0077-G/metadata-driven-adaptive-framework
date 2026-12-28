@@ -1,0 +1,12 @@
+sources:
+  - name: retail_bronze
+    meta:
+      external_location: "delta_scan('s3://retail-lakehouse/bronze/{name}')"
+    tables:
+      - name: orders
+      - name: customers
+      - name: products
+      - name: order_items
+      - name: stores
+      - name: employees
+
