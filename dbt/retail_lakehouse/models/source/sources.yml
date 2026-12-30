@@ -1,7 +1,7 @@
 sources:
   - name: retail_bronze
     meta:
-      external_location: "delta_scan('s3://retail-lakehouse/bronze/{name}')"
+      external_location: "delta_scan('s3://{{ env_var('RUSTFS_BUCKET') }}/bronze/{name}')"
     tables:
       - name: orders
       - name: customers

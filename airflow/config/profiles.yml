@@ -13,9 +13,9 @@ retail_lakehouse:
         - type: s3
           provider: config
           region: us-east-1
-          endpoint: host.docker.internal:9000
-          key_id: "retail_admin"
-          secret: "retail_local_secret_2026"
+          endpoint: host.docker.internal:9100
+          key_id: "{{ env_var('RUSTFS_ACCESS_KEY') }}"
+          secret: "{{ env_var('RUSTFS_SECRET_KEY') }}"
           url_style: path
           use_ssl: false
-          scope: s3://retail-lakehouse
+          scope: s3://adaptive-lakehouse

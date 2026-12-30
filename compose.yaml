@@ -1,4 +1,4 @@
-name: retail-lakehouse-ai-agent
+name: metadata-driven-adaptive-framework
 
 services:
   postgres:
@@ -30,8 +30,8 @@ services:
       RUSTFS_CONSOLE_ADDRESS: ":9001"
       RUSTFS_CONSOLE_ENABLE: "true"
     ports:
-      - "127.0.0.1:9000:9000"
-      - "127.0.0.1:9001:9001"
+      - "127.0.0.1:9100:9000"
+      - "127.0.0.1:9101:9001"
     volumes:
       - rustfs_data:/data
 
