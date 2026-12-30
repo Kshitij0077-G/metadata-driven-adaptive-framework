@@ -53,6 +53,11 @@ def orchestrate():
         bash_command="cd /opt/airflow/retail_lakehouse && dbt run --select fact_orders --profiles-dir /opt/airflow/config",
     )
 
+    gold_fact_tests = BashOperator(
+        task_id="gold_fact_tests",
+        bash_command="cd /opt/airflow/retail_lakehouse && dbt test --select fact_orders --profiles-dir /opt/airflow/config",
+    )
+
     (
         ingest_cdc()
         >> clean_target
@@ -64,6 +69,7 @@ def orchestrate():
         >> gold_ephemeral
         >> gold_dimensions
         >> gold_facts
+        >> gold_fact_tests
     )
 
 
